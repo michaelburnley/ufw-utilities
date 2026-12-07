@@ -1,15 +1,14 @@
 import slackChat from "@slack/web-api";
-import slackWebhook from "slack/webhook";
+import slackWebhook from "@slack/webhook";
 
-const { SLACK_APP_TOKEN, SLACK_WEBHOOK_URL } = process.env;
+const { SLACK_APP_TOKEN } = process.env;
 const { WebClient } = slackChat;
 const { IncomingWebhook } = slackWebhook;
 
-const web = new WebClient(SLACK_APP_TOKEN);
-const webhook = new IncomingWebhook(SLACK_WEBHOOK_URL);
+const slack = new WebClient(SLACK_APP_TOKEN);
 
 const sendMessage = async (payload, conversationId) => {
-  slackChat.chat.postMessage({
+  slack.chat.postMessage({
     ...payload,
     channel: conversationId,
   });
@@ -18,11 +17,17 @@ const sendMessage = async (payload, conversationId) => {
   );
 };
 
-const sendWebhook = async (payload) => {
-  await webhook.send(payload);
+const sendWebhook = async (url, payload) => {
+  const webhook = new IncomingWebhook(url);
+
+  try {
+    await webhook.send(payload);
+  } catch (err) {
+    console.log(`Error sending to webhook: ${err}`);
+  }
 };
 
 export default {
-  sendMessage,
-  sendWebhook,
+  message: sendMessage,
+  webhook: sendWebhook,
 };

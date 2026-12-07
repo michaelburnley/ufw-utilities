@@ -213,8 +213,6 @@ export default async (req, res) => {
     tags: _.uniq(tags),
   };
 
-  console.log(payload);
-
   try {
     await shopify.order.update(order.id, payload);
     // update_customer(order.customer, { location: locations[location_id] });

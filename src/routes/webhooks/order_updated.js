@@ -35,7 +35,7 @@ export default async (req, res) => {
     tags.push(location_tag);
   }
 
-  if (shipping_lines) {
+  if (shipping_lines && shipping_lines.length > 0) {
     const [loc] = shipping_lines;
     const location_tag = locations[loc.title];
     tags.push(location_tag);

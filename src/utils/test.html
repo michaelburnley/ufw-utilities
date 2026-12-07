@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      h1 {
+        /* text-align: center; */
+      }
+
+      #po {
+
+      }
+
+      #header {
+        width: 100%;
+        display: flex;
+      }
+
+      #header #store, #header #po {
+        width: 50%;
+      }
+
+      table {
+        margin: auto;
+        border: 1px solid black;
+      }
+
+      table td {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header">
+      <div id="store"><h1>United Flower Wholesale</h1>
+        <div id="address">
+          <div>1825 Indian Hill Blvd</div>
+          <div>Pomona, CA 91767</div>
+        </div>
+      </div>
+      <div id="po">
+        <h2>Purchase Order #: 12345</h2>
+      </div>
+    </div>
+
+      <table style="border: 1px solid black">
+        <thead>
+          <tr>
+            <th scope="col">IMG</th>
+            <th scope="col">Product</th>
+            <th scope="col">QTY</th>
+            <th scope="col">Price</th>
+          </tr>
+        </thead>
+        <tr>
+          <td>
+            <img
+              width="50"
+              src="https://united-flower.com/cdn/shop/files/01935B__Ranunculus_White_Flower.webp?v=1695768258"
+            />
+          </td>
+          <td>Ranunculus</td>
+          <td>12</td>
+          <td>$16</td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>

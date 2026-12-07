@@ -14,6 +14,8 @@ const GetMonthWeek = (date) => {
 const locations = {
   106262790459: "San Bernardino",
   88475402555: "Pomona",
+  "1825 Indian Hill Boulevard": "Pomona",
+  "431 W Highland Avenue": "San Bernardino",
 };
 
 export default async (req, res) => {
@@ -21,13 +23,21 @@ export default async (req, res) => {
 
   const order = req.body;
 
-  const { note, line_items, location_id } = order;
+  const { note, line_items, location_id, source_name, shipping_lines } = order;
 
   const note_test = _.split(note, "\n");
   const tags = [];
 
+  if (source_name != "pos" && source_name != "web") tags.push("online");
+
   if (location_id) {
     const location_tag = locations[location_id];
+    tags.push(location_tag);
+  }
+
+  if (shipping_lines) {
+    const [loc] = shipping_lines;
+    const location_tag = locations[loc.title];
     tags.push(location_tag);
   }
 
@@ -202,6 +212,8 @@ export default async (req, res) => {
     note_attributes,
     tags: _.uniq(tags),
   };
+
+  console.log(payload);
 
   try {
     await shopify.order.update(order.id, payload);

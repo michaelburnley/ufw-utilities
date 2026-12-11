@@ -8,7 +8,7 @@ export default async (req, res) => {
 
   const order = req.body;
 
-  // const order = await shopify.order.get(19098901446971);
+  // const order = await shopify.order.get(19099149566267);
 
   const payload = formatOrder(order);
 

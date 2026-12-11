@@ -6,9 +6,9 @@ import sendWebhooks from "../helpers/send_webhooks.js";
 export default async (req, res) => {
   res.sendStatus(200);
 
-  // const order = req.body;
+  const order = req.body;
 
-  const order = await shopify.order.get(19093639823675);
+  // const order = await shopify.order.get(19098901446971);
 
   const payload = formatOrder(order);
 

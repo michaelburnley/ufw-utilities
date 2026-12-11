@@ -2,6 +2,9 @@ const {
   SLACK_WEBHOOK_SB_ORDERS,
   SLACK_WEBHOOK_SB_ARR,
   SLACK_WEBHOOK_SB_DELIVERIES,
+  SLACK_WEBHOOK_POMONA_ORDERS,
+  SLACK_WEBHOOK_POMONA_ARR,
+  SLACK_WEBHOOK_POMONA_DELIVERIES,
 } = process.env;
 
 export default {
@@ -9,5 +12,10 @@ export default {
     orders: SLACK_WEBHOOK_SB_ORDERS,
     arrangements: SLACK_WEBHOOK_SB_ARR,
     deliveries: SLACK_WEBHOOK_SB_DELIVERIES,
+  },
+  Pomona: {
+    orders: SLACK_WEBHOOK_POMONA_ORDERS,
+    arrangements: SLACK_WEBHOOK_POMONA_ARR,
+    deliveries: SLACK_WEBHOOK_POMONA_DELIVERIES,
   },
 };

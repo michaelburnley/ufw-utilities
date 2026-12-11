@@ -20,7 +20,7 @@ export default (data) => {
   });
 
   const date_obj = _.find(data.note_attributes, (item) =>
-    _.includes(item.name, "Date"),
+    _.includes(_.lowerCase(item.name), "date"),
   );
 
   const header = [
@@ -60,14 +60,14 @@ export default (data) => {
           elements: [
             {
               type: "text",
-              text: `${date_obj.name}: `,
+              text: `${date_obj.name || "Pickup Date"}: `,
               style: {
                 bold: true,
               },
             },
             {
               type: "text",
-              text: `${date_obj.value}\n`,
+              text: `${date_obj.value || "No Date"}\n`,
             },
           ],
         },

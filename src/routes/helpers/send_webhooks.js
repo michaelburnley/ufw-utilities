@@ -1,7 +1,8 @@
 import _ from "lodash";
 import slack from "../../../config/slack.js";
 import urls from "../../slack/webhookURLS.js";
-import block from "../../slack/blocks/newOrder.js";
+import newOrderBlock from "../../slack/blocks/newOrder.js";
+import newDeliveryBlock from "../../slack/blocks/newDelivery.js";
 
 const locations = {
   106262790459: "SB",
@@ -13,15 +14,14 @@ export default async (order, payload) => {
 
   const location = locations[order.location_id];
 
-  const type = _.includes(payload.tags, "delivery") ? "deliveries" : "orders";
+  const type = _.includes(_.trim(payload.tags), "delivery")
+    ? "deliveries"
+    : "orders";
 
   const url = urls[location][type];
 
-  const format_block = block(order);
-
-  console.log(location);
-  console.log(url);
-  console.log(format_block);
+  const format_block =
+    type == "deliveries" ? newDeliveryBlock(order) : newOrderBlock(order);
 
   try {
     await slack.webhook(url, {

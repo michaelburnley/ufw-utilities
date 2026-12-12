@@ -15,7 +15,8 @@ import customer_lookup from "./src/routes/helpers/customer_lookup.js";
 const app = express();
 const port = process.env.PORT;
 
-app.use(bodyParser.json());
+// app.use(bodyParser.json());
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
 app.get("/", function (req, res) {
   res.send("Hello World!");

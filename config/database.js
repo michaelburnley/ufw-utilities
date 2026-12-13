@@ -1,5 +1,4 @@
 import Sequelize from "sequelize";
-import { glob } from "glob";
 import path from "path";
 
 const models = {};

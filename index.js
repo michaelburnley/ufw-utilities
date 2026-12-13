@@ -1,4 +1,5 @@
 import express from "express";
+import bodyParser from "body-parser";
 import "dotenv/config";
 import order_created from "./src/routes/webhooks/order_created.js";
 import order_updated from "./src/routes/webhooks/order_updated.js";
@@ -14,7 +15,8 @@ import customer_lookup from "./src/routes/helpers/customer_lookup.js";
 const app = express();
 const port = process.env.PORT;
 
-app.use(express.json({ limit: "50mb" }));
+app.use(bodyParser.json({ limit: "50mb" }));
+// app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
 app.get("/", function (req, res) {
   res.send("Hello World!");

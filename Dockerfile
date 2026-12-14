@@ -1,4 +1,4 @@
-FROM mhart/alpine-node:16
+FROM mhart/alpine-node:20
 EXPOSE 25060
 WORKDIR /usr/src/app
 COPY package*.json ./
